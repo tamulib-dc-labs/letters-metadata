@@ -183,7 +183,7 @@ async function saveLetterViaPR({
   const ts = new Date().toISOString().replace(/[:.]/g, "-").replace(/Z$/, "");
   const safeUser = (viewerLogin || "anon").replace(/[^a-z0-9-]/gi, "").toLowerCase() || "anon";
   const branchName = `edit/${letterId}/${safeUser}-${ts}`;
-  const filePath = `website/letters/${letterId}/final.json`;
+  const filePath = `letters/${letterId}/final.json`;
 
   // 1. Branch from base.
   await createBranch(token, { owner: repo.owner, repo: repo.repo, baseBranch, newBranch: branchName });

@@ -37,7 +37,7 @@ function App() {
   const ghReady = !!(ghCfg && ghToken && ghUser);
   const repoParsed = ghCfg ? GH.parseRepoUrl(ghCfg.repo) : null;
 
-  // Discover letters by listing website/letters/ via GitHub API.
+  // Discover letters by listing letters/ at the repo root via GitHub API.
   // Falls back to a static letters/index.json if present (back-compat).
   useEffect(() => {
     if (!ghReady || !repoParsed) return;
@@ -46,13 +46,13 @@ function App() {
       try {
         const entries = await GH.listDir(ghToken, {
           owner: repoParsed.owner, repo: repoParsed.repo,
-          path: "website/letters", ref: ghCfg.branch,
+          path: "letters", ref: ghCfg.branch,
         });
         const ids = entries
           .filter(e => e.type === "dir" && /^letter_\w+/i.test(e.name))
           .map(e => e.name)
           .sort();
-        if (ids.length === 0) throw new Error("No letter_* folders found in website/letters/");
+        if (ids.length === 0) throw new Error("No letter_* folders found in letters/");
         setLetterIds(ids);
         if (!letterId || !ids.includes(letterId)) setLetterId(ids[0]);
       } catch (e) {
@@ -71,7 +71,7 @@ function App() {
     setBaseCommitSha(null);
     setRemoteUpdate(null);
 
-    const path = `website/letters/${letterId}/final.json`;
+    const path = `letters/${letterId}/final.json`;
     (async () => {
       try {
         const file = await GH.getFile(ghToken, {
@@ -103,7 +103,7 @@ function App() {
   // this file. If newer than the one we loaded, surface a banner.
   useEffect(() => {
     if (!ghReady || !letterId || !repoParsed || !baseCommitSha) return;
-    const path = `website/letters/${letterId}/final.json`;
+    const path = `letters/${letterId}/final.json`;
     let cancelled = false;
     async function check() {
       try {
@@ -261,7 +261,7 @@ function App() {
     setSaveState("Checking for remote changes…");
     setLastPR(null);
     const clean = stripInternal(letter);
-    const path = `website/letters/${letterId}/final.json`;
+    const path = `letters/${letterId}/final.json`;
 
     try {
       // Conflict check: if the file SHA on the base branch has changed
