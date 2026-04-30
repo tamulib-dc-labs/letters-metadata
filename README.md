@@ -8,19 +8,18 @@ approve and merge — no server, no backend.
 
 ```
 .
-└── website/              ← deploy this folder via GitHub Pages
-    ├── index.html
-    ├── app.jsx, github.jsx, settings.jsx, transcribe.jsx, metadata.jsx
-    ├── styles.css
-    └── letters/
-        ├── letter_002/
-        │   ├── final.json
-        │   └── images/page_01.jpg, …
-        └── letter_003/
-            └── …
+├── index.html
+├── app.jsx, github.jsx, settings.jsx, transcribe.jsx, metadata.jsx
+├── styles.css
+└── letters/
+    ├── letter_002/
+    │   ├── final.json
+    │   └── images/page_01.jpg, …
+    └── letter_003/
+        └── …
 ```
 
-The editor auto-discovers all `letter_*` subfolders inside `website/letters/`
+The editor auto-discovers all `letter_*` subfolders inside `letters/`
 via the GitHub API — no manifest file to maintain.
 
 ## Hosting on GitHub Pages
@@ -29,7 +28,7 @@ via the GitHub API — no manifest file to maintain.
 2. **Settings → Pages**:
    - **Source:** Deploy from a branch
    - **Branch:** `main`
-   - **Folder:** `/website`
+   - **Folder:** `/ (root)`
 3. Save. After ~1 minute the site is live at
    `https://<owner>.github.io/<repo>/`.
 
@@ -90,7 +89,7 @@ button.
 
 ## Adding a letter
 
-1. Add a new folder under `website/letters/` named `letter_xxx`.
+1. Add a new folder under `letters/` named `letter_xxx`.
 2. Inside it, place:
    - `final.json` — same shape as `letter_002/final.json`
    - `images/page_01.jpg`, `page_02.jpg`, … — one image per page
