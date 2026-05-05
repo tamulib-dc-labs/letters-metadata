@@ -425,6 +425,8 @@ function App() {
             addWord={addWord}
             deleteWord={deleteWord}
             splitWord={splitWord}
+            repoParsed={repoParsed}
+            branch={ghCfg?.branch || "main"}
           />
         ) : (
           <MetadataPane
