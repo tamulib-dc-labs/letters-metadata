@@ -83,7 +83,7 @@ function TranscribePane({ letterId, letter, updateWord, addWord, deleteWord, spl
   
   let pageImage = `letters/${letterId}/images/page_${String(page).padStart(2, "0")}.jpg`;
   if (repoParsed && branch) {
-    pageImage = `https://raw.githubusercontent.com/${repoParsed.owner}/${repoParsed.repo}/${branch}/${pageImage}`;
+    pageImage = `https://github.com/${repoParsed.owner}/${repoParsed.repo}/raw/${branch}/${pageImage}`;
   }
 
   return (
