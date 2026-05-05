@@ -45,7 +45,7 @@ function confidenceColor(c) {
 }
 
 // ---------- Transcribe tab ----------
-function TranscribePane({ letterId, letter, updateWord, addWord, deleteWord, splitWord }) {
+function TranscribePane({ letterId, letter, updateWord, addWord, deleteWord, splitWord, repoParsed, branch }) {
   const wordsByPage = useMemo(
     () => groupByPage(letter?.transcription?.wordPositions),
     [letter]
@@ -80,7 +80,11 @@ function TranscribePane({ letterId, letter, updateWord, addWord, deleteWord, spl
   const [insertTarget, setInsertTarget] = useState(null);
 
   const pageWords = wordsByPage.get(page) || [];
-  const pageImage = `letters/${letterId}/images/page_${String(page).padStart(2, "0")}.jpg`;
+  
+  let pageImage = `letters/${letterId}/images/page_${String(page).padStart(2, "0")}.jpg`;
+  if (repoParsed && branch) {
+    pageImage = `https://raw.githubusercontent.com/${repoParsed.owner}/${repoParsed.repo}/${branch}/${pageImage}`;
+  }
 
   return (
     <div className="transcribe">
